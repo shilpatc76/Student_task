@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lab Records — StudyPath</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .exp-number { width: 36px; height: 36px; border-radius: var(--radius-sm); background: rgba(236,72,153,0.14); border: 1px solid rgba(236,72,153,0.25); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:#ec4899; flex-shrink:0; }
+  </style>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Lab Records 📋</div>
+        <div class="page-subtitle">Manage and track your lab record submissions</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="recSearch" placeholder="Search records..." oninput="renderRecords()"/>
+        </div>
+        <button class="btn btn-primary" onclick="openAddRecord()">＋ New Record</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="recStats" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:24px;"></div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterRecords('all', this)">All</button>
+      <button class="filter-btn" onclick="filterRecords('pending', this)">Pending</button>
+      <button class="filter-btn" onclick="filterRecords('submitted', this)">Submitted</button>
+      <button class="filter-btn" onclick="filterRecords('accepted', this)">Accepted</button>
+      <button class="filter-btn" onclick="filterRecords('returned', this)">Returned</button>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div class="table-wrap">
+        <table id="recTable">
+          <thead>
+            <tr>
+              <th>Exp #</th>
+              <th>Experiment Title</th>
+              <th>Subject</th>
+              <th>Date Performed</th>
+              <th>Date Submitted</th>
+              <th>Status</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recTbody"></tbody>
+        </table>
+      </div>
+      <div id="recEmpty" class="empty-state" style="display:none">
+        <div class="empty-icon">📋</div>
+        <div class="empty-title">No lab records found</div>
+        <div class="empty-desc">Click "New Record" to add a lab record entry.</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="recordModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="recModalTitle">New Lab Record</div>
+      <button class="modal-close" onclick="closeModal('recordModal');clearRecForm()">×</button>
+    </div>
+    <input type="hidden" id="editRecId"/>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="recExpNo">Experiment Number</label>
+        <input type="text" id="recExpNo" class="form-control" placeholder="e.g. Ex-1"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="recSubject">Subject / Lab *</label>
+        <input type="text" id="recSubject" class="form-control" placeholder="e.g. OS Lab"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="recTitle">Experiment Title *</label>
+      <input type="text" id="recTitle" class="form-control" placeholder="e.g. Implementation of FCFS Scheduling"/>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="recDatePerformed">Date Performed</label>
+        <input type="date" id="recDatePerformed" class="form-control"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="recDateSubmitted">Date Submitted / Due</label>
+        <input type="date" id="recDateSubmitted" class="form-control"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="recStatus">Status</label>
+        <select id="recStatus" class="form-control">
+          <option value="pending">Pending</option>
+          <option value="submitted">Submitted</option>
+          <option value="accepted">Accepted</option>
+          <option value="returned">Returned for Correction</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="recMarks">Marks (if graded)</label>
+        <input type="text" id="recMarks" class="form-control" placeholder="e.g. 9/10"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="recRemarks">Remarks / Corrections</label>
+      <textarea id="recRemarks" class="form-control" placeholder="Any remarks from teacher, corrections needed..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('recordModal');clearRecForm()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveRecord()">Save Record</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/lab-records.js"></script>
+</body>
+</html>

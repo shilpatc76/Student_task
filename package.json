@@ -1,0 +1,13 @@
+{
+  "name": "student-mgmt",
+  "version": "1.0.0",
+  "description": "StudyPath — Student Management System",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve .",
+    "build": "echo 'Static site, no build needed'"
+  },
+  "keywords": ["student", "management", "academic", "tracker"],
+  "author": "",
+  "license": "MIT"
+}

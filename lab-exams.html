@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lab Exams — StudyPath</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .score-bar-wrap { display:flex; align-items:center; gap:10px; }
+    .score-bar-wrap .progress-bar-wrap { flex:1; }
+    .score-pct { font-size:12px; font-weight:700; color:var(--accent-teal); white-space:nowrap; }
+  </style>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Lab Exams 🧪</div>
+        <div class="page-subtitle">Track your lab exam performance and upcoming dates</div>
+      </div>
+      <button class="btn btn-primary" onclick="openAddExam()">＋ New Lab Exam</button>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stats-grid" id="examStats" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"></div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterExams('all', this)">All</button>
+      <button class="filter-btn" onclick="filterExams('upcoming', this)">Upcoming</button>
+      <button class="filter-btn" onclick="filterExams('completed', this)">Completed</button>
+      <button class="filter-btn" onclick="filterExams('results-pending', this)">Results Pending</button>
+    </div>
+
+    <div class="items-grid" id="examsGrid"></div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="examModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="examModalTitle">New Lab Exam</div>
+      <button class="modal-close" onclick="closeModal('examModal');clearExamForm()">×</button>
+    </div>
+    <input type="hidden" id="editExamId"/>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="examSubject">Subject *</label>
+        <input type="text" id="examSubject" class="form-control" placeholder="e.g. Networks Lab"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="examTopic">Experiment / Topic *</label>
+        <input type="text" id="examTopic" class="form-control" placeholder="e.g. TCP/IP Configuration"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="examDate">Exam Date</label>
+        <input type="date" id="examDate" class="form-control"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="examStatus">Status</label>
+        <select id="examStatus" class="form-control">
+          <option value="upcoming">Upcoming</option>
+          <option value="completed">Completed</option>
+          <option value="results-pending">Results Pending</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="examMarksObtained">Marks Obtained</label>
+        <input type="number" id="examMarksObtained" class="form-control" placeholder="e.g. 38"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="examMaxMarks">Max Marks</label>
+        <input type="number" id="examMaxMarks" class="form-control" placeholder="e.g. 50"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="examViva">Viva Score (if any)</label>
+      <input type="text" id="examViva" class="form-control" placeholder="e.g. 9/10"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="examNotes">Remarks / Notes</label>
+      <textarea id="examNotes" class="form-control" placeholder="Any notes about the exam..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('examModal');clearExamForm()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveExam()">Save Exam</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/lab-exams.js"></script>
+</body>
+</html>

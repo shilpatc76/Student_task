@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Assignments — StudyPath</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .assign-table-wrap { overflow-x: auto; }
+    .subject-tag { display:inline-block; background:rgba(79,142,247,0.12); border:1px solid rgba(79,142,247,0.2); border-radius:6px; padding:2px 8px; font-size:11px; color:var(--accent-blue); }
+    .marks-cell { display:flex; align-items:center; gap:4px; }
+  </style>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Assignments 📝</div>
+        <div class="page-subtitle">Track your assignments, due dates, and marks</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search assignments..." oninput="renderAssignments()"/>
+        </div>
+        <button class="btn btn-primary" onclick="openAddModal()" id="addAssignBtn">＋ New Assignment</button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterAssign('all', this)">All</button>
+      <button class="filter-btn" onclick="filterAssign('pending', this)">Pending</button>
+      <button class="filter-btn" onclick="filterAssign('submitted', this)">Submitted</button>
+      <button class="filter-btn" onclick="filterAssign('graded', this)">Graded</button>
+      <button class="filter-btn" onclick="filterAssign('overdue', this)">Overdue</button>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div class="assign-table-wrap">
+        <table id="assignTable">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Subject</th>
+              <th>Due Date</th>
+              <th>Status</th>
+              <th>Marks</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="assignTbody"></tbody>
+        </table>
+      </div>
+      <div id="assignEmpty" style="display:none;" class="empty-state">
+        <div class="empty-icon">📝</div>
+        <div class="empty-title">No assignments found</div>
+        <div class="empty-desc">Click "New Assignment" to add one.</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="assignModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="assignModalTitle">New Assignment</div>
+      <button class="modal-close" onclick="closeModal('assignModal'); clearAssignForm()">×</button>
+    </div>
+    <input type="hidden" id="editAssignId"/>
+    <div class="form-group">
+      <label class="form-label" for="assignTitle">Assignment Title *</label>
+      <input type="text" id="assignTitle" class="form-control" placeholder="e.g. Data Structures Lab Report"/>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="assignSubject">Subject *</label>
+        <input type="text" id="assignSubject" class="form-control" placeholder="e.g. DBMS"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="assignStatus">Status</label>
+        <select id="assignStatus" class="form-control">
+          <option value="pending">Pending</option>
+          <option value="submitted">Submitted</option>
+          <option value="graded">Graded</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="assignDue">Due Date</label>
+        <input type="date" id="assignDue" class="form-control"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="assignSubmitted">Submitted On</label>
+        <input type="date" id="assignSubmitted" class="form-control"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="assignMarksObtained">Marks Obtained</label>
+        <input type="number" id="assignMarksObtained" class="form-control" placeholder="e.g. 45"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="assignMaxMarks">Max Marks</label>
+        <input type="number" id="assignMaxMarks" class="form-control" placeholder="e.g. 50"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="assignDesc">Description / Notes</label>
+      <textarea id="assignDesc" class="form-control" placeholder="Any additional notes..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('assignModal'); clearAssignForm()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveAssignment()">Save Assignment</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/assignments.js"></script>
+</body>
+</html>

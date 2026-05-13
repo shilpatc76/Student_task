@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seminars — StudyPath</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .seminar-section-label { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin: 24px 0 12px; }
+    .seminar-card-meta { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Seminars 🎤</div>
+        <div class="page-subtitle">Schedule and manage your seminars and presentations</div>
+      </div>
+      <button class="btn btn-primary" onclick="openAddSeminar()">＋ New Seminar</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterSeminars('all', this)">All</button>
+      <button class="filter-btn" onclick="filterSeminars('upcoming', this)">Upcoming</button>
+      <button class="filter-btn" onclick="filterSeminars('completed', this)">Completed</button>
+    </div>
+
+    <div id="seminarList"></div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="seminarModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="seminarModalTitle">New Seminar</div>
+      <button class="modal-close" onclick="closeModal('seminarModal');clearSeminarForm()">×</button>
+    </div>
+    <input type="hidden" id="editSeminarId"/>
+    <div class="form-group">
+      <label class="form-label" for="semTopic">Topic / Title *</label>
+      <input type="text" id="semTopic" class="form-control" placeholder="e.g. Introduction to Machine Learning"/>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="semDate">Date *</label>
+        <input type="date" id="semDate" class="form-control"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="semTime">Time</label>
+        <input type="time" id="semTime" class="form-control"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="semVenue">Venue / Room</label>
+        <input type="text" id="semVenue" class="form-control" placeholder="e.g. Seminar Hall A"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="semDuration">Duration</label>
+        <input type="text" id="semDuration" class="form-control" placeholder="e.g. 2 hours"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="semPresenter">Presenter / Speaker</label>
+        <input type="text" id="semPresenter" class="form-control" placeholder="e.g. Prof. Anand / Self"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="semSubject">Subject</label>
+        <input type="text" id="semSubject" class="form-control" placeholder="e.g. AI & ML"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="semStatus">Status</label>
+        <select id="semStatus" class="form-control">
+          <option value="upcoming">Upcoming</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="semAttendance">Attendance</label>
+        <select id="semAttendance" class="form-control">
+          <option value="">—</option>
+          <option value="present">Present</option>
+          <option value="absent">Absent</option>
+          <option value="presenter">I'm the Presenter</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="semNotes">Notes / Remarks</label>
+      <textarea id="semNotes" class="form-control" placeholder="Key takeaways, notes..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('seminarModal');clearSeminarForm()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveSeminar()">Save Seminar</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/seminars.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects — StudyPath</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Projects 📁</div>
+        <div class="page-subtitle">Track and manage your academic projects</div>
+      </div>
+      <button class="btn btn-primary" onclick="openModal('projectModal')" id="addProjectBtn">＋ New Project</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProjects('planning', this)">Planning</button>
+      <button class="filter-btn" onclick="filterProjects('inprogress', this)">In Progress</button>
+      <button class="filter-btn" onclick="filterProjects('completed', this)">Completed</button>
+    </div>
+
+    <div class="items-grid" id="projectsGrid"></div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="projectModalTitle">New Project</div>
+      <button class="modal-close" onclick="closeModal('projectModal')">×</button>
+    </div>
+    <input type="hidden" id="editProjectId"/>
+    <div class="form-group">
+      <label class="form-label" for="projTitle">Project Title *</label>
+      <input type="text" id="projTitle" class="form-control" placeholder="e.g. AI Chatbot for College"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="projDesc">Description</label>
+      <textarea id="projDesc" class="form-control" placeholder="Brief description of the project..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="projSubject">Subject / Course</label>
+        <input type="text" id="projSubject" class="form-control" placeholder="e.g. AI & ML"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="projStatus">Status</label>
+        <select id="projStatus" class="form-control">
+          <option value="planning">Planning</option>
+          <option value="inprogress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="projDeadline">Deadline</label>
+        <input type="date" id="projDeadline" class="form-control"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="projProgress">Progress %</label>
+        <input type="number" id="projProgress" class="form-control" placeholder="0" min="0" max="100"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="projTeam">Team Members (comma separated)</label>
+      <input type="text" id="projTeam" class="form-control" placeholder="e.g. Arjun, Priya, Rahul"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="projGuide">Guide / Mentor</label>
+      <input type="text" id="projGuide" class="form-control" placeholder="e.g. Prof. Sharma"/>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('projectModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveProject()">Save Project</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/projects.js"></script>
+</body>
+</html>

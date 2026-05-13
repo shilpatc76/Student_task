@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — StudyPath</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .top-stat-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .gpa-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .gpa-detail {
+      flex: 1;
+    }
+
+    .gpa-since {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .gpa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--status-done);
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .overview-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .overview-cards .card:last-child {
+      grid-column: 1/-1;
+    }
+
+    .deadline-section {}
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+    }
+
+    .activity-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .act-assign {
+      background: rgba(79, 142, 247, 0.14);
+    }
+
+    .act-project {
+      background: rgba(168, 85, 247, 0.14);
+    }
+
+    .act-seminar {
+      background: rgba(0, 212, 170, 0.14);
+    }
+
+    .act-lab {
+      background: rgba(249, 115, 22, 0.14);
+    }
+
+    .act-record {
+      background: rgba(236, 72, 153, 0.14);
+    }
+
+    .activity-info {
+      flex: 1;
+    }
+
+    .activity-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .activity-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .activity-right {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .progress-label span:last-child {
+      color: var(--text-secondary);
+    }
+
+    .cat-progress {
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 800px) {
+      .overview-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .overview-cards .card:last-child {
+        grid-column: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Dashboard 📊</div>
+          <div class="page-subtitle" id="welcomeText">Welcome back!</div>
+        </div>
+        <div style="font-size:13px;color:var(--text-muted)" id="dateText"></div>
+      </div>
+
+      <!-- Top stat cards -->
+      <div class="top-stat-cards" id="topStats"></div>
+
+      <!-- Overview -->
+      <div class="overview-cards">
+        <!-- GPA Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Cumulative GPA</div><span style="font-size:18px;">🎓</span>
+          </div>
+          <div class="gpa-section">
+            <div class="gpa-detail">
+              <div class="gpa-value" id="gpaValue">—</div>
+              <div class="gpa-since">Based on graded assignments</div>
+              <div class="gpa-badge" id="gpaTrend">📈 Tracking</div>
+            </div>
+            <div>
+              <svg class="ring-svg" id="gpaSvg" width="100" height="100" viewBox="0 0 100 100">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#4f8ef7" />
+                    <stop offset="100%" style="stop-color:#00d4aa" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="50" cy="50" r="40" />
+                <circle class="ring-fill" id="gpaRing" cx="50" cy="50" r="40" stroke-dasharray="251.2"
+                  stroke-dashoffset="251.2" />
+                <text class="ring-text" x="50" y="50" transform="rotate(90 50 50)" id="gpaRingText">—</text>
+              </svg>
+            </div>
+          </div>
+          <!-- Category progress -->
+          <div style="margin-top:20px;">
+            <div class="cat-progress">
+              <div class="progress-label"><span>Assignments Submitted</span><span id="pctAssign">0%</span></div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" id="barAssign" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="cat-progress">
+              <div class="progress-label"><span>Projects Completed</span><span id="pctProject">0%</span></div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill purple" id="barProject" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="cat-progress">
+              <div class="progress-label"><span>Lab Records Submitted</span><span id="pctLab">0%</span></div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill teal" id="barLab" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Deadlines -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Upcoming Deadlines</div>
+              <div class="card-subtitle">Next 30 days</div>
+            </div>
+            <span style="font-size:18px;">⏳</span>
+          </div>
+          <div class="deadline-list" id="deadlineList">
+            <div class="empty-state" style="padding:24px">
+              <div class="empty-icon">🎉</div>
+              <div class="empty-title" style="font-size:14px;">All clear!</div>
+              <div class="empty-desc">No upcoming deadlines.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Recent Activity</div><span style="font-size:18px;">🕐</span>
+          </div>
+          <div class="activity-list" id="activityList">
+            <div class="empty-state" style="padding:24px">
+              <div class="empty-icon">📭</div>
+              <div class="empty-title" style="font-size:14px;">No activity yet</div>
+              <div class="empty-desc">Start adding your academic items.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/contentstack.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>
